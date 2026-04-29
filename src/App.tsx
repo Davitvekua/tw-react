@@ -1,7 +1,7 @@
 import "./App.css";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, DeleteIcon, Undo2Icon } from "lucide-react";
+import { CheckCircle, TrashIcon, Undo2Icon } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
@@ -15,14 +15,16 @@ function App() {
 
   useEffect(() => {
     const LsItems = localStorage.getItem("items");
-
+    console.log(amount);
     if (LsItems) {
       setItems(JSON.parse(LsItems));
     }
   }, []);
 
   function addItemHandle() {
+    console.log(amount);
     if (item === "" && amount === 0) {
+      console.log(amount);
       toast.error("Alle Felder ausfüllen");
       return;
     }
@@ -118,7 +120,7 @@ function App() {
                   className="bg-red-600"
                   onClick={() => deleteHandle(index)}
                 >
-                  <DeleteIcon />
+                  <TrashIcon />
                 </Button>
                 <Button variant={"outline"} onClick={() => undoHandle(index)}>
                   <Undo2Icon /> Zurück
